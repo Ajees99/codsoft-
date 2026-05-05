@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ajees_a7 CALC | Advanced Smart Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Lucide Icons for modern UI -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="theme-default">
+    <div class="app-container">
+      <!-- Background decorative elements -->
+      <div class="bg-blob blob-1"></div>
+      <div class="bg-blob blob-2"></div>
+
+      <main class="calculator-card">
+        <!-- Header with Theme and Voice -->
+        <header class="calc-header">
+          <div class="brand">
+            <i data-lucide="cpu" class="icon-brand"></i>
+            <span>ajees_a7 CALC</span>
+          </div>
+          <div class="header-actions">
+            <button id="voice-btn" class="icon-btn" title="Voice Input">
+              <i data-lucide="mic"></i>
+            </button>
+            <button id="theme-btn" class="icon-btn" title="Switch Theme">
+              <i data-lucide="palette"></i>
+            </button>
+            <button
+              id="history-toggle"
+              class="icon-btn"
+              title="Calculation History"
+            >
+              <i data-lucide="history"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Display Section -->
+        <section class="calc-display">
+          <div class="history-preview" id="history-preview"></div>
+          <div class="main-input-wrapper">
+            <input type="text" id="calc-input" placeholder="0" readonly />
+            <div id="real-time-result" class="real-time-result"></div>
+          </div>
+        </section>
+
+        <!-- Mini Graph Preview -->
+        <div id="graph-container" class="graph-container hidden">
+          <canvas id="mini-graph"></canvas>
+        </div>
+
+        <!-- Memory Bar -->
+        <div class="memory-bar">
+          <button class="mem-btn" data-action="mc">MC</button>
+          <button class="mem-btn" data-action="mr">MR</button>
+          <button class="mem-btn" data-action="m-plus">M+</button>
+          <button class="mem-btn" data-action="m-minus">M-</button>
+          <button id="copy-btn" class="icon-btn-small" title="Copy Result">
+            <i data-lucide="copy" size="14"></i>
+          </button>
+        </div>
+
+        <!-- Keypad Section -->
+        <section class="calc-keypad">
+          <!-- Advanced Row -->
+          <div class="keypad-row advanced-row">
+            <button class="btn scientific" data-val="sin">sin</button>
+            <button class="btn scientific" data-val="cos">cos</button>
+            <button class="btn scientific" data-val="tan">tan</button>
+            <button class="btn scientific" data-val="log">log</button>
+          </div>
+
+          <div class="keypad-grid">
+            <!-- Standard Keys -->
+            <button class="btn action" data-action="clear">C</button>
+            <button class="btn action" data-action="delete">
+              <i data-lucide="backspace"></i>
+            </button>
+            <button class="btn scientific" data-val="^">^</button>
+            <button class="btn operator" data-val="/">÷</button>
+
+            <button class="btn" data-val="7">7</button>
+            <button class="btn" data-val="8">8</button>
+            <button class="btn" data-val="9">9</button>
+            <button class="btn operator" data-val="*">×</button>
+
+            <button class="btn" data-val="4">4</button>
+            <button class="btn" data-val="5">5</button>
+            <button class="btn" data-val="6">6</button>
+            <button class="btn operator" data-val="-">−</button>
+
+            <button class="btn" data-val="1">1</button>
+            <button class="btn" data-val="2">2</button>
+            <button class="btn" data-val="3">3</button>
+            <button class="btn operator" data-val="+">+</button>
+
+            <button class="btn scientific" data-val="sqrt">√</button>
+            <button class="btn" data-val="0">0</button>
+            <button class="btn" data-val=".">.</button>
+            <button class="btn equals" id="equals-btn">=</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Sidebar for History -->
+      <aside id="history-sidebar" class="history-sidebar">
+        <div class="sidebar-header">
+          <h3>History</h3>
+          <button
+            id="clear-history"
+            class="icon-btn-small"
+            title="Clear History"
+          >
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+        <div id="history-list" class="history-list">
+          <!-- History items will be injected here -->
+          <p class="empty-msg">No history yet</p>
+        </div>
+      </aside>
+
+      <!-- Theme Picker Modal -->
+      <div id="theme-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Choose Theme</h3>
+          <div class="theme-options">
+            <div
+              class="theme-opt"
+              data-theme="default"
+              style="background: linear-gradient(135deg, #667eea, #764ba2)"
+            ></div>
+            <div
+              class="theme-opt"
+              data-theme="emerald"
+              style="background: linear-gradient(135deg, #10b981, #059669)"
+            ></div>
+            <div
+              class="theme-opt"
+              data-theme="rose"
+              style="background: linear-gradient(135deg, #f43f5e, #e11d48)"
+            ></div>
+            <div
+              class="theme-opt"
+              data-theme="amber"
+              style="background: linear-gradient(135deg, #f59e0b, #d97706)"
+            ></div>
+            <div
+              class="theme-opt"
+              data-theme="dark"
+              style="background: #1f2937"
+            ></div>
+          </div>
+          <button class="close-modal">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice Indicator -->
+    <div id="voice-indicator" class="voice-indicator hidden">
+      <div class="pulse"></div>
+      <span>Listening...</span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
